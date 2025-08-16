@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VinFast: Giải Pháp Di Chuyển Thông Minh</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body {
+font-family: 'Be Vietnam Pro', sans-serif;
+background-color: #f0f2f5;
+}
+.page {
+display: none;
+}
+.page.active {
+display: block;
+animation: fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.nav-button.active {
+background-color: #2563eb;
+color: white;
+}
+/* ZaUI-inspired styles */
+.z-card {
+background-color: white;
+border-radius: 12px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+overflow: hidden;
+}
+.z-button-primary {
+background-color: #0068ff;
+color: white;
+font-weight: 600;
+padding: 12px 20px;
+border-radius: 8px;
+text-align: center;
+transition: background-color 0.3s;
+}
+.z-button-primary:hover {
+background-color: #005ae0;
+}
+.z-button-secondary {
+background-color: #e5f0ff;
+color: #0068ff;
+font-weight: 600;
+padding: 12px 20px;
+border-radius: 8px;
+text-align: center;
+transition: background-color 0.3s;
+}
+</style>
+</head>
+<body class="text-slate-800">
+
+<div id="app-container" class="max-w-md mx-auto bg-white min-h-screen shadow-lg">
+
+<div id="page-home" class="page active p-4">
+<header class="text-center mb-4">
+<img src="https://placehold.co/150x50/0068ff/FFFFFF?text=VinFast" alt="VinFast Logo" class="mx-auto mb-2">
+<h1 class="text-2xl font-bold text-slate-900">Giải Pháp Di Chuyển Cho Người Sài Gòn</h1>
+</header>
+
+<div class="z-card mb-4">
+<img src="https://placehold.co/600x300/e0e7ff/3730a3?text=Ưu+Đãi+Sốc+Tới+14+Triệu" alt="Promotion Banner" class="w-full">
+</div>
+
+<div class="z-card p-4 mb-4">
+<h2 class="text-lg font-bold text-center mb-4">Bạn là ai? Chọn để tìm giải pháp phù hợp!</h2>
+<div class="space-y-3">
+<button onclick="navigateTo('page-vanphong')" class="w-full text-left flex items-center p-4 bg-slate-50 rounded-lg hover:bg-slate-100 transition">
+<span class="text-3xl mr-4">🏢</span>
+<div>
+<p class="font-bold text-slate-800">Dân văn phòng</p>
+<p class="text-sm text-slate-500">Tiết kiệm & Phong cách</p>
+</div>
+</button>
+<button onclick="navigateTo('page-phuhuynh')" class="w-full text-left flex items-center p-4 bg-slate-50 rounded-lg hover:bg-slate-100 transition">
+<span class="text-3xl mr-4">👨‍👩‍👧‍👦</span>
+<div>
+<p class="font-bold text-slate-800">Phụ huynh hiện đại</p>
+<p class="text-sm text-slate-500">An toàn & Tiện lợi</p>
+</div>
+</button>
+<button onclick="navigateTo('page-genz')" class="w-full text-left flex items-center p-4 bg-slate-50 rounded-lg hover:bg-slate-100 transition">
+<span class="text-3xl mr-4">✨</span>
+<div>
+<p class="font-bold text-slate-800">Gen Z & Sinh viên</p>
+<p class="text-sm text-slate-500">Cá tính & Tự do</p>
+</div>
+</button>
+</div>
+</div>
+
+<div class="z-card p-4 text-center">
+<h2 class="text-lg font-bold mb-2">Bạn có biết?</h2>
+<p class="text-slate-600 mb-4">Chuyển sang xe điện có thể giúp bạn tiết kiệm hàng triệu đồng mỗi năm. Hãy thử công cụ tính toán của chúng tôi!</p>
+<button onclick="navigateTo('page-calculator')" class="z-button-secondary w-full">Ước tính chi phí tiết kiệm ngay!</button>
+</div>
+</div>
+
+<div id="page-vanphong" class="page p-4">
+<header class="flex items-center mb-4">
+<button onclick="goBack()" class="mr-4 text-2xl">‹</button>
+<h1 class="text-xl font-bold">Giải pháp cho Dân văn phòng</h1>
+</header>
+<div class="z-card">
+<img src="https://placehold.co/600x300/dbeafe/1e3a8a?text=Phong+Cách+Công+Sở" alt="Office Lifestyle" class="w-full">
+<div class="p-4">
+<h2 class="text-lg font-bold mb-2">Thoát cảnh kẹt xe, đến văn phòng đầy phong thái</h2>
+<p class="text-slate-600 mb-4">Mệt mỏi vì chi phí xăng xe leo thang và hàng giờ kẹt cứng trên đường? Đã đến lúc nâng cấp trải nghiệm đi làm của bạn với giải pháp di chuyển thông minh, tiết kiệm và thanh lịch từ VinFast.</p>
+<h3 class="font-bold mb-2">Dòng xe đề xuất:</h3>
+<div class="bg-slate-50 p-3 rounded-lg">
+<p class="font-semibold text-blue-600">VinFast Feliz S & Vento S</p>
+<ul class="list-disc list-inside text-sm text-slate-600 mt-1">
+<li>Thiết kế sang trọng, khẳng định phong cách.</li>
+<li>Chi phí vận hành siêu tiết kiệm.</li>
+<li>Công nghệ PAAK: Mở khóa bằng điện thoại tiện lợi.</li>
+</ul>
+</div>
+<a href="https://shorten.asia/TpawjzaF" target="_blank" class="z-button-primary w-full mt-4 block">Tìm hiểu Feliz S & Nhận ưu đãi</a>
+</div>
+</div>
+</div>
+
+<div id="page-phuhuynh" class="page p-4">
+<header class="flex items-center mb-4">
+<button onclick="goBack()" class="mr-4 text-2xl">‹</button>
+<h1 class="text-xl font-bold">Giải pháp cho Phụ huynh</h1>
+</header>
+<div class="z-card">
+<img src="https://placehold.co/600x300/ede9fe/4c1d95?text=An+Toàn+Cho+Bé" alt="Family Safety" class="w-full">
+<div class="p-4">
+<h2 class="text-lg font-bold mb-2">An tâm cùng con trên mọi nẻo đường</h2>
+<p class="text-slate-600 mb-4">Mỗi chuyến đi đưa đón con là một hành trình đầy yêu thương nhưng cũng lắm lo toan. Hãy để VinFast trở thành người vệ sĩ thầm lặng, bảo vệ gia đình bạn với những tính năng an toàn và tiện lợi vượt trội.</p>
+<h3 class="font-bold mb-2">Dòng xe đề xuất:</h3>
+<div class="bg-slate-50 p-3 rounded-lg">
+<p class="font-semibold text-purple-600">VinFast Feliz S & Klara S</p>
+<ul class="list-disc list-inside text-sm text-slate-600 mt-1">
+<li>Cốp xe siêu rộng (25L): Đựng vừa cặp sách và đồ dùng.</li>
+<li>Chống nước IP67: Tự tin đi qua đường ngập.</li>
+<li>Pin LFP an toàn, chống cháy nổ.</li>
+</ul>
+</div>
+<a href="https://shorten.asia/TpawjzaF" target="_blank" class="z-button-primary w-full mt-4 block">Khám phá Klara S cho gia đình</a>
+</div>
+</div>
+</div>
+
+<div id="page-genz" class="page p-4">
+<header class="flex items-center mb-4">
+<button onclick="goBack()" class="mr-4 text-2xl">‹</button>
+<h1 class="text-xl font-bold">Giải pháp cho Gen Z</h1>
+</header>
+<div class="z-card">
+<img src="https://placehold.co/600x300/dcfce7/15803d?text=Thể+Hiện+Chất+Riêng" alt="Gen Z Style" class="w-full">
+<div class="p-4">
+<h2 class="text-lg font-bold mb-2">Thể hiện cá tính, không lo về giá</h2>
+<p class="text-slate-600 mb-4">Bạn cần một chiếc xe vừa "chất", vừa kinh tế, lại không cần bằng lái? Khám phá ngay các dòng xe điện VinFast được thiết kế dành riêng cho thế hệ năng động, tự do và luôn dẫn đầu xu hướng.</p>
+<h3 class="font-bold mb-2">Dòng xe đề xuất:</h3>
+<div class="bg-slate-50 p-3 rounded-lg">
+<p class="font-semibold text-green-600">Evo200 Lite & Evo Lite Neo</p>
+<ul class="list-disc list-inside text-sm text-slate-600 mt-1">
+<li>Giá cực "mềm", chỉ từ 14.4 triệu đồng.</li>
+<li>Không yêu cầu bằng lái A1.</li>
+<li>Thiết kế và màu sắc đa dạng, đậm chất riêng.</li>
+</ul>
+</div>
+<a href="https://shorten.asia/TpawjzaF" target="_blank" class="z-button-primary w-full mt-4 block">Chọn màu Evo200 Lite cá tính</a>
+</div>
+</div>
+</div>
+
+<div id="page-calculator" class="page p-4">
+<header class="flex items-center mb-4">
+<button onclick="goBack()" class="mr-4 text-2xl">‹</button>
+<h1 class="text-xl font-bold">Công Cụ Ước Tính Tiết Kiệm</h1>
+</header>
+<div class="z-card p-4">
+<p class="text-center text-slate-600 mb-4">Xem bạn có thể tiết kiệm được bao nhiêu khi chuyển sang xe điện VinFast!</p>
+
+<div class="mb-4">
+<label for="daily-km" class="block text-sm font-medium text-slate-700">Quãng đường di chuyển mỗi ngày (km):</label>
+<input type="number" id="daily-km" value="30" class="mt-1 block w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm shadow-sm placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500">
+</div>
+
+<button onclick="calculateSavings()" class="z-button-primary w-full">Tính toán ngay</button>
+
+<div id="result-container" class="mt-6 hidden">
+<h2 class="text-lg font-bold text-center mb-2">Kết quả so sánh (Ước tính)</h2>
+<div class="grid grid-cols-2 gap-4 text-center">
+<div class="bg-red-50 p-3 rounded-lg">
+<p class="font-semibold text-red-600">Xe xăng thông thường</p>
+<p id="gas-cost" class="text-2xl font-bold text-red-700">0đ</p>
+<p class="text-xs text-slate-500">/ tháng</p>
+</div>
+<div class="bg-green-50 p-3 rounded-lg">
+<p class="font-semibold text-green-600">VinFast Evo200</p>
+<p id="electric-cost" class="text-2xl font-bold text-green-700">0đ</p>
+<p class="text-xs text-slate-500">/ tháng</p>
+</div>
+</div>
+<div class="mt-4 bg-blue-50 p-4 rounded-lg text-center">
+<p class="text-blue-800">Bạn có thể tiết kiệm được khoảng</p>
+<p id="savings-amount" class="text-3xl font-extrabold text-blue-600 mt-1">0đ</p>
+<p class="text-blue-800">mỗi năm!</p>
+</div>
+<a href="https://shorten.asia/TpawjzaF" target="_blank" class="z-button-primary w-full mt-4 block">Quá tuyệt! Mua xe ngay</a>
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+// --- Simple SPA Navigation ---
+const pages = document.querySelectorAll('.page');
+const pageHistory = ['page-home'];
+
+function navigateTo(pageId) {
+pages.forEach(page => page.classList.remove('active'));
+document.getElementById(pageId).classList.add('active');
+if (pageId !== pageHistory[pageHistory.length - 1]) {
+pageHistory.push(pageId);
+}
+window.scrollTo(0, 0);
+}
+
+function goBack() {
+if (pageHistory.length > 1) {
+pageHistory.pop();
+const previousPageId = pageHistory[pageHistory.length - 1];
+pages.forEach(page => page.classList.remove('active'));
+document.getElementById(previousPageId).classList.add('active');
+window.scrollTo(0, 0);
+}
+}
+
+// --- Cost Calculator Logic ---
+function calculateSavings() {
+const dailyKm = parseFloat(document.getElementById('daily-km').value);
+if (isNaN(dailyKm) || dailyKm <= 0) {
+alert("Vui lòng nhập quãng đường hợp lệ.");
+return;
+}
+
+const monthlyKm = dailyKm * 30;
+
+// Constants based on research
+const gasPricePerLiter = 19700; // Giá xăng RON95-III T7/2025
+const gasScooterConsumption = 2.5; // L/100km
+const electricPricePerKwh = 2998; // Giá điện bậc 4
+const evo200KwhPerCharge = 3.5; // kWh
+const evo200KmPerCharge = 203; // km
+const gasMaintenancePerMonth = 150000; // Ước tính thay nhớt, lọc gió...
+const electricMaintenancePerMonth = 50000; // Ước tính kiểm tra định kỳ
+
+// Calculations
+const monthlyGasCost = (monthlyKm / 100) * gasScooterConsumption * gasPricePerLiter;
+const totalGasCost = monthlyGasCost + gasMaintenancePerMonth;
+
+const monthlyElectricCost = (monthlyKm / evo200KmPerCharge) * evo200KwhPerCharge * electricPricePerKwh;
+const totalElectricCost = monthlyElectricCost + electricMaintenancePerMonth;
+
+const yearlySavings = (totalGasCost - totalElectricCost) * 12;
+
+// Display results
+document.getElementById('gas-cost').textContent = formatCurrency(totalGasCost);
+document.getElementById('electric-cost').textContent = formatCurrency(totalElectricCost);
+document.getElementById('savings-amount').textContent = formatCurrency(yearlySavings);
+document.getElementById('result-container').classList.remove('hidden');
+}
+
+function formatCurrency(number) {
+return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Math.round(number));
+}
+
+// --- Zalo API Integration Simulation ---
+function shareOnZalo() {
+alert("Tính năng chia sẻ sẽ được kích hoạt khi chạy trên nền tảng Zalo.");
+}
+
+function chatWithOA() {
+alert("Tính năng chat với tư vấn viên sẽ được kích hoạt khi chạy trên nền tảng Zalo.");
+}
+</script>
+
+</body>
+</html>
